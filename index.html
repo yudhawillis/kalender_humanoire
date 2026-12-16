@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalender Meja Humanoire 2027 — A5 Landscape</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF0E6;
+      --bg-card: #FAF0E6;
+      --ink-dark: #2F2721;
+      --ink-body: #3E352E;
+      --ink-muted: #84786B;
+      --line-soft: #CFC3B0;
+      --line-grid: #B8AA96;
+      --accent-red: #B85243;
+      --accent-red-bg: #F6E6E2;
+      --accent-ochre: #9E7334;
+      --accent-ochre-bg: #F7EBD5;
+      --accent-sage: #6F806B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    @page {
+      size: 210mm 148mm;
+      margin: 0;
+    }
+
+    body {
+      background: #E8E1D5;
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--ink-body);
+    }
+
+    /* Screen preview spacing */
+    @media screen {
+      body {
+        padding: 16mm 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12mm;
+      }
+      .page {
+        box-shadow: 0 8px 28px rgba(47, 39, 33, 0.14);
+      }
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .page {
+        box-shadow: none;
+        margin: 0;
+      }
+    }
+
+    .page {
+      width: 210mm;
+      height: 148mm;
+      background-color: var(--bg-cream);
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Spiral wire-O top safe zone guide (subtle visual cue only on screen if needed; kept clean for print) */
+    .page-inner {
+      width: 100%;
+      height: 100%;
+      /* Top 14mm reserved for desk calendar spiral binding; right-col exact 98mm (7 × 14mm) */
+      padding: 14mm 10mm 9mm 10mm;
+      display: grid;
+      grid-template-columns: 79.7mm 0.3mm 98mm;
+      column-gap: 6mm;
+    }
+
+    /* ================= COVER PAGE ================= */
+    .cover-page .cover-inner {
+      width: 100%;
+      height: 100%;
+      padding: 16mm 16mm 12mm 16mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .cover-frame {
+      position: absolute;
+      inset: 14mm 10mm 9mm 10mm;
+      border: 0.3mm solid var(--line-soft);
+      border-radius: 2mm;
+      pointer-events: none;
+    }
+
+    .cover-eyebrow {
+      font-family: 'Playfair Display', serif;
+      font-size: 7.5pt;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 6mm;
+    }
+
+    .cover-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4mm;
+    }
+
+    .cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 38pt;
+      font-weight: 600;
+      color: var(--ink-dark);
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+    }
+
+    .cover-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 16pt;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      color: var(--accent-ochre);
+      margin-top: 1mm;
+    }
+
+    .cover-divider {
+      width: 28mm;
+      height: 0.35mm;
+      background: var(--line-grid);
+      margin: 2mm 0;
+    }
+
+    .cover-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 11.5pt;
+      color: var(--ink-body);
+      line-height: 1.5;
+    }
+
+    .cover-footer {
+      display: flex;
+      align-items: center;
+      gap: 8mm;
+      font-size: 6.5pt;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 3mm;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.6mm;
+    }
+
+    .dot {
+      width: 2mm;
+      height: 2mm;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-national {
+      background: var(--accent-red);
+    }
+
+    .dot-cuti {
+      background: var(--accent-ochre);
+    }
+
+    /* ================= LEFT COLUMN ================= */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
+      align-items: center;
+      padding-right: 1mm;
+    }
+
+    .quote-box {
+      height: 31mm;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 2mm;
+    }
+
+    .quote-text {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 9.5pt;
+      line-height: 1.42;
+      color: var(--ink-dark);
+    }
+
+    .quote-text.quote-long {
+      font-size: 8.6pt;
+      line-height: 1.38;
+    }
+
+    .illustration-box {
+      width: 77mm;
+      height: 91mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .illustration-box img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* ================= VERTICAL DIVIDER ================= */
+    .v-divider {
+      width: 0.3mm;
+      height: 100%;
+      background: var(--line-soft);
+    }
+
+    /* ================= RIGHT COLUMN ================= */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: flex-start;
+    }
+
+    /* Zone 1: Month Header */
+    .month-header {
+      height: 12mm;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 0.32mm solid var(--line-soft);
+      padding-bottom: 1.6mm;
+    }
+
+    .month-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-size: 19pt;
+      color: var(--ink-dark);
+      line-height: 1;
+      letter-spacing: 0.01em;
+    }
+
+    .month-meta {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: flex-end;
+      line-height: 1.28;
+    }
+
+    .month-meta-brand {
+      font-size: 6.8pt;
+      letter-spacing: 0.05em;
+      color: var(--ink-dark);
+    }
+
+    .month-meta-sub {
+      font-size: 5.8pt;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    /* Zone 2: Calendar Grid (Exact 98mm × 54mm = 7×14mm cols, 6×9mm rows + crisp SVG vector lines) */
+    .calendar-wrap {
+      margin-top: 2mm;
+      width: 98mm;
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 14mm);
+      height: 5.5mm;
+      align-items: center;
+    }
+
+    .cal-weekday {
+      font-family: 'Playfair Display', serif;
+      font-size: 6.5pt;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-align: center;
+      padding-bottom: 1mm;
+    }
+
+    .cal-weekday.col-sun {
+      color: var(--accent-red);
+    }
+
+    .cal-grid-shell {
+      position: relative;
+      width: 98mm;
+      height: 54mm;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 14mm);
+      grid-template-rows: repeat(6, 9mm);
+      width: 98mm;
+      height: 54mm;
+    }
+
+    .cal-cell {
+      padding: 1.1mm 1.4mm;
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+
+    .day-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 8pt;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--ink-body);
+    }
+
+    .cal-cell.is-empty {
+      background: rgba(217, 207, 192, 0.12);
+    }
+
+    .cal-cell.is-sunday .day-num {
+      color: var(--accent-red);
+    }
+
+    .cal-cell.is-national {
+      background: var(--accent-red-bg);
+    }
+
+    .cal-cell.is-national .day-num {
+      color: var(--accent-red);
+    }
+
+    .cal-cell.is-cuti {
+      background: var(--accent-ochre-bg);
+    }
+
+    .cal-cell.is-cuti .day-num {
+      color: var(--accent-ochre);
+    }
+
+    .day-marker {
+      position: absolute;
+      right: 1.4mm;
+      bottom: 1.2mm;
+      width: 1.5mm;
+      height: 1.5mm;
+      border-radius: 50%;
+    }
+
+    .day-marker.national {
+      background: var(--accent-red);
+    }
+
+    .day-marker.cuti {
+      background: var(--accent-ochre);
+    }
+
+    .cal-grid-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 98mm;
+      height: 54mm;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    /* Zone 3: Holiday Notes right below table (Auto-height: only shown when holidays exist) */
+    .holiday-box {
+      flex: 0 0 auto;
+      margin-top: 2.2mm;
+      padding: 1.5mm 2.2mm;
+      background: rgba(235, 226, 212, 0.38);
+      border-radius: 1.2mm;
+      border-left: 0.65mm solid var(--line-grid);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .holiday-box-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 5.8pt;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 1mm;
+    }
+
+    .holiday-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65mm 3mm;
+    }
+
+    .holiday-list.two-col {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5mm 2.5mm;
+    }
+
+    .holiday-item {
+      display: flex;
+      align-items: baseline;
+      gap: 1.2mm;
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-size: 6pt;
+      line-height: 1.26;
+      color: var(--ink-body);
+    }
+
+    .holiday-list.two-col .holiday-item {
+      font-size: 5.4pt;
+      line-height: 1.22;
+    }
+
+    .holiday-dot {
+      width: 1.4mm;
+      height: 1.4mm;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transform: translateY(-0.2mm);
+    }
+
+    .holiday-date {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .holiday-item.national .holiday-dot {
+      background: var(--accent-red);
+    }
+
+    .holiday-item.national .holiday-date {
+      color: var(--accent-red);
+    }
+
+    .holiday-item.cuti .holiday-dot {
+      background: var(--accent-ochre);
+    }
+
+    .holiday-item.cuti .holiday-date {
+      color: var(--accent-ochre);
+    }
+
+    .holiday-empty {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 6.4pt;
+      color: var(--ink-muted);
+      margin-top: 2mm;
+    }
+
+    /* Zone 4: Area CATATAN & RASA (Expands upward automatically when fewer/no holidays) */
+    .notes-box {
+      flex: 1 1 auto;
+      margin-top: 2.8mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .notes-header {
+      display: flex;
+      align-items: center;
+      gap: 1.8mm;
+      margin-bottom: 1mm;
+      flex: 0 0 auto;
+    }
+
+    .notes-icon {
+      width: 3.3mm;
+      height: 3.3mm;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .notes-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 6.6pt;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+    }
+
+    .notes-lines {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .note-line {
+      width: 100%;
+      height: 5.4mm;
+      border-bottom: 0.32mm solid var(--line-grid);
+    }
+  </style>
+</head>
+<body>
+  <div id="calendar-root"></div>
+
+  <script>
+    // Data Resmi SKB 3 Menteri 2027 (No. 1205/2026, No. 3/2026, No. 2/2026)
+    // 18 Hari Libur Nasional + 8 Hari Cuti Bersama = 26 Hari
+    const YEAR = 2027;
+
+    const MONTHS = [
+      {
+        index: 0,
+        name: "Januari",
+        image: "assets/01-januari.jpg",
+        quote: "Belajar menyiapkan ruang, agar hal-hal baik punya kesempatan untuk datang.",
+        holidays: [
+          { day: 1, name: "Tahun Baru 2027 Masehi", type: "national" },
+          { day: 5, name: "Isra Mikraj Nabi Muhammad SAW 1448 H", type: "national" }
+        ]
+      },
+      {
+        index: 1,
+        name: "Februari",
+        image: "assets/02-februari.jpg",
+        quote: "Merawat diri juga bagian dari perjalanan, karena langkah jauh, perlu hati yang utuh.",
+        holidays: [
+          { day: 5, name: "Cuti Bersama Tahun Baru Imlek 2578", type: "cuti" },
+          { day: 6, name: "Tahun Baru Imlek 2578 Kongzili", type: "national" }
+        ]
+      },
+      {
+        index: 2,
+        name: "Maret",
+        image: "assets/03-maret.jpg",
+        quote: "Setiap proses, sekecil apa pun, perlahan membentuk kekuatan baru di dalam diri.",
+        holidays: [
+          { day: 8, name: "Hari Suci Nyepi (Saka 1949)", type: "national" },
+          { day: 9, name: "Cuti Bersama Idulfitri 1448 H", type: "cuti" },
+          { day: 10, name: "Hari Raya Idulfitri 1448 H", type: "national" },
+          { day: 11, name: "Hari Raya Idulfitri 1448 H", type: "national" },
+          { day: 12, name: "Cuti Bersama Idulfitri 1448 H", type: "cuti" },
+          { day: 15, name: "Cuti Bersama Idulfitri 1448 H", type: "cuti" },
+          { day: 25, name: "Cuti Bersama Wafat Yesus Kristus", type: "cuti" },
+          { day: 26, name: "Wafat Yesus Kristus", type: "national" },
+          { day: 28, name: "Kebangkitan Yesus Kristus (Paskah)", type: "national" }
+        ]
+      },
+      {
+        index: 3,
+        name: "April",
+        image: "assets/04-april.jpg",
+        quote: "Saatnya merapikan yang rumit, melepaskan yang tak lagi sejalan, dan memberi ruang untuk hal baru.",
+        holidays: []
+      },
+      {
+        index: 4,
+        name: "Mei",
+        image: "assets/05-mei.jpg",
+        quote: "Ada banyak hal indah yang muncul ketika kita mulai lebih hadir di saat ini.",
+        holidays: [
+          { day: 1, name: "Hari Buruh Internasional", type: "national" },
+          { day: 6, name: "Kenaikan Yesus Kristus", type: "national" },
+          { day: 17, name: "Hari Raya Iduladha 1448 H", type: "national" },
+          { day: 18, name: "Cuti Bersama Iduladha 1448 H", type: "cuti" },
+          { day: 19, name: "Cuti Bersama Waisak 2571 BE", type: "cuti" },
+          { day: 20, name: "Hari Raya Waisak 2571 BE", type: "national" }
+        ]
+      },
+      {
+        index: 5,
+        name: "Juni",
+        image: "assets/06-juni.jpg",
+        quote: "Ada hari ketika bernapas lega saja sudah terasa cukup.",
+        holidays: [
+          { day: 1, name: "Hari Lahir Pancasila", type: "national" },
+          { day: 6, name: "1 Muharam Tahun Baru Islam 1449 H", type: "national" }
+        ]
+      },
+      {
+        index: 6,
+        name: "Juli",
+        image: "assets/07-juli.jpg",
+        quote: "Tak semua arah terlihat jelas saat kita sedang menjalaninya.",
+        holidays: []
+      },
+      {
+        index: 7,
+        name: "Agustus",
+        image: "assets/08-agustus.jpg",
+        quote: "Kadang, menjadi diri sendiri berarti berdamai dengan banyak suara.",
+        holidays: [
+          { day: 15, name: "Maulid Nabi Muhammad SAW 1449 H", type: "national" },
+          { day: 17, name: "Proklamasi Kemerdekaan RI", type: "national" }
+        ]
+      },
+      {
+        index: 8,
+        name: "September",
+        image: "assets/09-september.jpg",
+        quote: "Beberapa rencana berubah, dan hidup tetap menemukan jalannya.",
+        holidays: []
+      },
+      {
+        index: 9,
+        name: "Oktober",
+        image: "assets/10-oktober.jpg",
+        quote: "Ada masa-masa yang terasa lebih berat dari biasanya. Itu pun bagian dari perjalanan, yang diam-diam sedang melatih kita untuk lebih lentur dan kuat.",
+        longQuote: true,
+        holidays: []
+      },
+      {
+        index: 10,
+        name: "November",
+        image: "assets/11-november.jpg",
+        quote: "Seiring waktu, kita mulai lebih paham bahwa tidak semua cerita perlu diulang, ada yang cukup disimpan sebagai bagian dari diri yang pernah berjuang.",
+        longQuote: true,
+        holidays: []
+      },
+      {
+        index: 11,
+        name: "Desember",
+        image: "assets/12-desember.jpg",
+        quote: "Ada perjalanan yang tidak banyak diceritakan, perjuangan yang tidak terlihat, dan hari-hari yang hanya diri sendiri tahu bagaimana melewatinya.",
+        longQuote: true,
+        holidays: [
+          { day: 24, name: "Cuti Bersama Kelahiran Yesus Kristus", type: "cuti" },
+          { day: 25, name: "Kelahiran Yesus Kristus (Natal)", type: "national" },
+          { day: 26, name: "Isra Mikraj Nabi Muhammad SAW 1449 H", type: "national" }
+        ]
+      }
+    ];
+
+    const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+
+    const FEATHER_SVG = `
+      <svg class="notes-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+        <line x1="16" y1="8" x2="2" y2="22"></line>
+        <line x1="17.5" y1="15" x2="9" y2="15"></line>
+      </svg>
+    `;
+
+    // Helper: group consecutive same-type & same-name holidays in legend (e.g., 10–11 Mar Idulfitri)
+    function formatHolidayLegend(monthObj) {
+      const merged = [];
+      for (const h of monthObj.holidays) {
+        const prev = merged[merged.length - 1];
+        if (prev && prev.name === h.name && prev.type === h.type && prev.endDay + 1 === h.day) {
+          prev.endDay = h.day;
+        } else {
+          merged.push({ startDay: h.day, endDay: h.day, name: h.name, type: h.type });
+        }
+      }
+      const shortM = SHORT_MONTHS[monthObj.index];
+      return merged.map(item => {
+        const dateLabel = item.startDay === item.endDay
+          ? `${item.startDay} ${shortM}`
+          : `${item.startDay}–${item.endDay} ${shortM}`;
+        return { dateLabel, name: item.name, type: item.type };
+      });
+    }
+
+    const GRID_SVG = (() => {
+      const vLines = [0, 14, 28, 42, 56, 70, 84, 98]
+        .map(x => `<line x1="${x}" y1="0" x2="${x}" y2="54" stroke="#B8AA96" stroke-width="0.32" stroke-linecap="square" />`)
+        .join("");
+      const hLines = [0, 9, 18, 27, 36, 45, 54]
+        .map(y => `<line x1="0" y1="${y}" x2="98" y2="${y}" stroke="#B8AA96" stroke-width="0.32" stroke-linecap="square" />`)
+        .join("");
+      return `<svg class="cal-grid-svg" viewBox="0 0 98 54" xmlns="http://www.w3.org/2000/svg">${vLines}${hLines}</svg>`;
+    })();
+
+    function buildMonthGrid(year, monthIndex, holidays) {
+      const holidayMap = new Map();
+      for (const h of holidays) {
+        holidayMap.set(h.day, h.type);
+      }
+
+      const firstDayJS = new Date(year, monthIndex, 1).getDay(); // 0=Sun..6=Sat
+      const startOffset = (firstDayJS + 6) % 7; // Monday = 0, Sunday = 6
+      const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+
+      let cellsHtml = "";
+      let currentDay = 1;
+
+      // Always render exactly 42 cells (6 rows × 7 cols) for 100% identical geometry
+      for (let cellIndex = 0; cellIndex < 42; cellIndex++) {
+        const col = cellIndex % 7;
+        if (cellIndex < startOffset || currentDay > daysInMonth) {
+          cellsHtml += `<div class="cal-cell is-empty"></div>`;
+        } else {
+          const isSunday = col === 6;
+          const hType = holidayMap.get(currentDay);
+          const classes = ["cal-cell"];
+          if (isSunday) classes.push("is-sunday");
+          if (hType === "national") classes.push("is-national");
+          if (hType === "cuti") classes.push("is-cuti");
+
+          const marker = hType
+            ? `<span class="day-marker ${hType}"></span>`
+            : "";
+
+          cellsHtml += `
+            <div class="${classes.join(" ")}">
+              <span class="day-num">${currentDay}</span>
+              ${marker}
+            </div>
+          `;
+          currentDay++;
+        }
+      }
+
+      return cellsHtml;
+    }
+
+    function renderCalendar() {
+      const root = document.getElementById("calendar-root");
+      let html = "";
+
+      // Page 0: Cover Page
+      html += `
+        <section class="page cover-page">
+          <div class="cover-frame"></div>
+          <div class="cover-inner">
+            <div class="cover-eyebrow">Refleksi Manusia &bull; Kalender Meja</div>
+            <div class="cover-center">
+              <h1 class="cover-title">Humanoire</h1>
+              <div class="cover-year">2027</div>
+              <div class="cover-divider"></div>
+              <p class="cover-subtitle">Perjalanan, Pertumbuhan, dan Harapan</p>
+            </div>
+            <div class="cover-footer">
+              <span class="legend-item"><span class="dot dot-national"></span> Hari Libur Nasional (SKB 3 Menteri)</span>
+              <span class="legend-item"><span class="dot dot-cuti"></span> Cuti Bersama</span>
+            </div>
+          </div>
+        </section>
+      `;
+
+      // Pages 1–12: January – December 2027
+      for (const m of MONTHS) {
+        const gridRows = buildMonthGrid(YEAR, m.index, m.holidays);
+        const legendItems = formatHolidayLegend(m);
+        const isTwoCol = legendItems.length > 3;
+        const holidayRowCount = legendItems.length === 0
+          ? 0
+          : (isTwoCol ? Math.ceil(legendItems.length / 2) : legendItems.length);
+
+        // Dynamically calculate how many ruled lines fit cleanly at 5.4mm spacing
+        let noteLineCount = 8;
+        if (holidayRowCount === 1) noteLineCount = 6;
+        else if (holidayRowCount === 2) noteLineCount = 6;
+        else if (holidayRowCount === 3) noteLineCount = 5;
+        else if (holidayRowCount >= 4) noteLineCount = 4;
+
+        const holidaySectionHtml = legendItems.length === 0
+          ? ""
+          : `
+            <div class="holiday-box">
+              <div class="holiday-box-title">Hari Libur &amp; Cuti Bersama</div>
+              <ul class="holiday-list ${isTwoCol ? "two-col" : ""}">
+                ${legendItems.map(item => `
+                  <li class="holiday-item ${item.type}">
+                    <span class="holiday-dot"></span>
+                    <span><span class="holiday-date">${item.dateLabel}:</span> ${item.name}</span>
+                  </li>
+                `).join("")}
+              </ul>
+            </div>
+          `;
+
+        const noteLinesHtml = Array.from({ length: noteLineCount }, () => `<div class="note-line"></div>`).join("");
+
+        html += `
+          <section class="page month-page" data-month="${m.index + 1}">
+            <div class="page-inner">
+              <!-- Left Column: Kosong (siap diisi desain & quote manual) -->
+              <div class="left-col"></div>
+
+              <!-- Vertical Divider -->
+              <div class="v-divider"></div>
+
+              <!-- Right Column: Header + Table + Holiday Legend (if any) + Dynamic Notes -->
+              <div class="right-col">
+                <header class="month-header">
+                  <h2 class="month-title">${m.name} ${YEAR}</h2>
+                  <div class="month-meta">
+                    <span class="month-meta-brand">HUMANOIRE.id</span>
+                    <span class="month-meta-sub">Bicara Manusia</span>
+                  </div>
+                </header>
+
+                <div class="calendar-wrap">
+                  <div class="cal-weekdays">
+                    <div class="cal-weekday">SEN</div>
+                    <div class="cal-weekday">SEL</div>
+                    <div class="cal-weekday">RAB</div>
+                    <div class="cal-weekday">KAM</div>
+                    <div class="cal-weekday">JUM</div>
+                    <div class="cal-weekday">SAB</div>
+                    <div class="cal-weekday col-sun">MIN</div>
+                  </div>
+                  <div class="cal-grid-shell">
+                    <div class="cal-grid">
+                      ${gridRows}
+                    </div>
+                    ${GRID_SVG}
+                  </div>
+                </div>
+
+                ${holidaySectionHtml}
+
+                <div class="notes-box">
+                  <div class="notes-header">
+                    ${FEATHER_SVG}
+                    <span class="notes-label">Catatan &amp; Rasa</span>
+                  </div>
+                  <div class="notes-lines">
+                    ${noteLinesHtml}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      root.innerHTML = html;
+    }
+
+    renderCalendar();
+  </script>
+</body>
+</html>
